@@ -237,11 +237,11 @@ jobs:
 
                   pr_number=$(gh pr list \
                       --repo "$upstream_repo" \
-                      --head "${fork_owner}:${submission_branch}" \
+                      --head "$submission_branch" \
                       --base "$upstream_branch" \
                       --state open \
-                      --json number \
-                      --jq '.[0].number // empty')
+                      --json number,headRepositoryOwner,headRefName \
+                      --jq ".[] | select(.headRepositoryOwner.login == \"${fork_owner}\" and .headRefName == \"${submission_branch}\") | .number" | head -n 1)
 
                   if [ -n "$pr_number" ]; then
                       gh pr edit "$pr_number" \
