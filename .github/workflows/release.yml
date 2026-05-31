@@ -182,6 +182,7 @@ jobs:
                       exit 1
                   fi
 
+                  gh auth setup-git
                   gh repo clone "$fork_repo" "$flathub_dir"
                   cd "$flathub_dir"
 
@@ -206,11 +207,26 @@ jobs:
                   git commit -m "Update ${app_id} to ${RELEASE_TAG}"
                   git push origin "HEAD:${submission_branch}" --force-with-lease
 
-                  {
-                      printf 'Release: %s\n' "$RELEASE_TAG"
-                      printf 'Upstream repository: https://github.com/%s\n\n' "$GITHUB_REPOSITORY"
-                      printf 'This PR was generated from the MobiDevices release workflow.\n'
-                  } > "$pr_body"
+                  cat > "$pr_body" <<EOF
+                  ### Please confirm your submission meets all the criteria
+
+                  - [X] Please describe the application briefly. MobiDevices is a Tauri-based desktop application for reading MobiDevices.com outside the browser. It keeps the familiar website experience while adding native desktop behavior such as external-link handling, localized navigation actions, synchronized window titles, and persisted window state.
+                  - [ ] Please attach a video showcasing the application on Linux using the Flatpak. N/A for now: a Linux demo video still needs to be attached separately.
+                  - [X] The Flatpak ID follows all the rules listed in the [Application ID requirements][appid].
+                  - [X] I have read and followed all the [Submission requirements][reqs] and the [Submission guide][reqs2] and I agree to them.
+                  - [X] I am a developer to the project.
+
+                  Additional maintainers: none.
+
+                  Release: ${RELEASE_TAG}
+                  Upstream repository: https://github.com/${GITHUB_REPOSITORY}
+
+                  This PR was generated from the MobiDevices release workflow.
+
+                  [appid]: https://docs.flathub.org/docs/for-app-authors/requirements#application-id
+                  [reqs]: https://docs.flathub.org/docs/for-app-authors/requirements
+                  [reqs2]: https://docs.flathub.org/docs/for-app-authors/submission
+                  EOF
 
                   fork_owner=${fork_repo%%/*}
                   pr_title="Update ${app_id} to ${RELEASE_TAG}"

@@ -60,6 +60,12 @@
     <url type="bugtracker">https://github.com/MobiDevices/Application/issues</url>
 
     <releases>
+        <release version="1.0.2" date="2026-05-31">
+            <url type="details">https://github.com/MobiDevices/Application/releases/tag/v1.0.2</url>
+            <description>
+                <p>Added Flathub packaging support and submission automation while preserving existing app identifiers for non-Flatpak releases.</p>
+            </description>
+        </release>
         <release version="1.0.1" date="2026-04-10">
             <url type="details">https://github.com/MobiDevices/Application/releases/tag/v1.0.1</url>
             <description>

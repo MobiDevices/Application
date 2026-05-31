@@ -1,3 +1,10 @@
+mobidevices (1.0.2-1) unstable; urgency=medium
+
+  * Add Flathub packaging support and submission automation.
+  * Keep existing desktop app identifiers stable outside Flatpak builds.
+
+ -- MobiDevices <md@mobidevices.com>  Sun, 31 May 2026 23:33:35 +0300
+
 mobidevices (1.0.1-1) unstable; urgency=medium
 
   * Fix Snap release packaging compatibility for core24-based Linux systems.
