@@ -74,14 +74,16 @@ npm run validate:linux-assets
 
 ## Flathub
 
-- Flatpak manifest now builds the app from source in [flatpak/com.mobidevices.desktop.yml](flatpak/com.mobidevices.desktop.yml) using [flatpak/cargo-sources.json](flatpak/cargo-sources.json).
+- Flatpak manifest now builds the app from source in [flatpak/com.mobidevices.mobidevices.yml](flatpak/com.mobidevices.mobidevices.yml) using [flatpak/cargo-sources.json](flatpak/cargo-sources.json).
 - Refresh vendored Rust sources after any Cargo dependency change with `npm run generate:flatpak-sources`.
 - Local Flatpak build uses `npm run build:flatpak`, writes the final `mobidevices.flatpak` bundle into `dist/flatpak/` by default, and prints the resulting path.
-- `npm run prepare:flathub-submission -- [tag] [output-dir]` exports a minimal Flathub submission directory with a top-level `com.mobidevices.desktop.yml` and `cargo-sources.json`, pinned to an upstream Git tag and commit, and defaults to `dist/flathub/<tag>/`.
-- The Flathub submission manifest template lives in [flatpak/com.mobidevices.desktop.flathub.yml.in](flatpak/com.mobidevices.desktop.flathub.yml.in) and keeps AppStream compose enabled for Flathub builds.
+- `npm run prepare:flathub-submission -- [tag] [output-dir]` exports a minimal Flathub submission directory with a top-level `com.mobidevices.mobidevices.yml` and `cargo-sources.json`, pinned to the upstream Git tag and commit, and defaults to `dist/flathub/<tag>/`.
+- The Flathub submission manifest template lives in [flatpak/com.mobidevices.mobidevices.flathub.yml.in](flatpak/com.mobidevices.mobidevices.flathub.yml.in) and keeps AppStream compose enabled for Flathub builds.
+- The Flathub application ID is `com.mobidevices.mobidevices`; verification should use the `mobidevices.com` domain.
 - Tagged GitHub releases now attach both `mobidevices.flatpak` and `mobidevices-flathub-submission-<tag>.tar.gz`, so the release already contains the final Flatpak bundle plus the Flathub submission files.
+- Tagged GitHub releases can also open or update a Flathub submission PR when `FLATHUB_GITHUB_TOKEN` is configured. The workflow defaults to `flathub/flathub:new-pr` with fork `${GITHUB_REPOSITORY_OWNER}/flathub`; override with repository variables `FLATHUB_FORK_REPO`, `FLATHUB_UPSTREAM_REPO`, and `FLATHUB_UPSTREAM_BRANCH` when needed.
 - Local Flatpak build requires `flatpak-builder`, `org.gnome.Sdk//50`, `org.gnome.Platform//50`, and `org.freedesktop.Sdk.Extension.rust-stable//25.08`.
-- Hosted screenshots are configured in [linux/com.mobidevices.desktop.metainfo.xml](linux/com.mobidevices.desktop.metainfo.xml) and should stay available at stable public HTTPS URLs.
+- Hosted screenshots are configured in [linux/com.mobidevices.mobidevices.metainfo.xml](linux/com.mobidevices.mobidevices.metainfo.xml) and should stay available at stable public HTTPS URLs.
 
 ## Documentation
 

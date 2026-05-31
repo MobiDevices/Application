@@ -26,7 +26,7 @@ build_dir=$(mktemp -d "$temp_root/mobidevices-flatpak-build.XXXXXX")
 repo_dir=$(mktemp -d "$temp_root/mobidevices-flatpak-repo.XXXXXX")
 trap 'rm -rf "$state_dir" "$build_dir" "$repo_dir"' EXIT INT TERM
 
-flatpak_builder_manifest="$flatpak_root/com.mobidevices.desktop.yml"
+flatpak_builder_manifest="$flatpak_root/com.mobidevices.mobidevices.yml"
 
 mkdir -p -- "$(dirname -- "$flatpak_bundle_path")"
 rm -f "$flatpak_bundle_path"
@@ -40,6 +40,6 @@ flatpak-builder \
     "$build_dir" \
     "$flatpak_builder_manifest"
 
-flatpak build-bundle "$repo_dir" "$flatpak_bundle_path" com.mobidevices.desktop
+flatpak build-bundle "$repo_dir" "$flatpak_bundle_path" com.mobidevices.mobidevices
 
 printf '%s\n' "$flatpak_bundle_path"

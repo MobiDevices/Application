@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright 2026 MobiDevices -->
+<component type="desktop-application">
+    <id>com.mobidevices.mobidevices</id>
+    <metadata_license>CC0-1.0</metadata_license>
+    <project_license>WTFPL</project_license>
+    <name>MobiDevices</name>
+    <summary>Read MobiDevices.com in a desktop app</summary>
+    <developer id="com.mobidevices">
+        <name>MobiDevices</name>
+    </developer>
+    <icon type="stock">com.mobidevices.mobidevices</icon>
+    <launchable type="desktop-id">com.mobidevices.mobidevices.desktop</launchable>
+    <update_contact>md@mobidevices.com</update_contact>
+
+    <description>
+        <p>MobiDevices is a desktop app for reading MobiDevices.com outside the browser.</p>
+        <p>It keeps the familiar site experience while adding desktop behavior where it matters.</p>
+        <ul>
+            <li>Opens external links in the default browser</li>
+            <li>Provides localized navigation actions</li>
+            <li>Keeps the window title in sync with the current page</li>
+            <li>Restores the previous desktop window size and position</li>
+        </ul>
+    </description>
+
+    <screenshots>
+        <screenshot type="default">
+            <caption>Main news feed</caption>
+            <image type="source" width="2560" height="1440">https://mobidevices.com/screenshots/mobidevices-app_1.jpeg</image>
+        </screenshot>
+        <screenshot>
+            <caption>Article view</caption>
+            <image type="source" width="2560" height="1440">https://mobidevices.com/screenshots/mobidevices-app_2.jpeg</image>
+        </screenshot>
+        <screenshot>
+            <caption>Navigation menu</caption>
+            <image type="source" width="2560" height="1440">https://mobidevices.com/screenshots/mobidevices-app_3.jpeg</image>
+        </screenshot>
+    </screenshots>
+
+    <categories>
+        <category>Network</category>
+        <category>News</category>
+    </categories>
+
+    <keywords>
+        <keyword>mobidevices</keyword>
+        <keyword>technology</keyword>
+        <keyword>gadgets</keyword>
+        <keyword>reviews</keyword>
+        <keyword>news</keyword>
+    </keywords>
+
+    <provides>
+        <id>com.mobidevices.desktop</id>
+        <binary>mobidevices</binary>
+    </provides>
+
+    <replaces>
+        <id>com.mobidevices.desktop</id>
+    </replaces>
+
+    <content_rating type="oars-1.1"/>
+
+    <requires>
+        <control>keyboard</control>
+        <control>pointing</control>
+        <display_length compare="ge">768</display_length>
+    </requires>
+
+    <url type="homepage">https://mobidevices.com</url>
+    <url type="bugtracker">https://github.com/MobiDevices/Application/issues</url>
+
+    <releases>
+        <release version="1.0.1" date="2026-04-10">
+            <url type="details">https://github.com/MobiDevices/Application/releases/tag/v1.0.1</url>
+            <description>
+                <p>Improved Linux release packaging for Snap, including compatibility fixes for core24-based systems and updated store metadata.</p>
+            </description>
+        </release>
+        <release version="1.0.0" date="2026-04-04">
+            <url type="details">https://github.com/MobiDevices/Application/releases/tag/v1.0.0</url>
+            <description>
+                <p>Initial desktop release for MobiDevices.com with built-in navigation, external-link handling, window title sync, and persistent window state.</p>
+            </description>
+        </release>
+    </releases>
+</component>

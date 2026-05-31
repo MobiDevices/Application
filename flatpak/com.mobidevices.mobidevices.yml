@@ -1,4 +1,4 @@
-app-id: com.mobidevices.desktop
+app-id: com.mobidevices.mobidevices
 runtime: org.gnome.Platform
 runtime-version: '50'
 sdk: org.gnome.Sdk
@@ -26,9 +26,10 @@ modules:
               CARGO_NET_OFFLINE: 'true'
       build-commands:
           - cargo --offline fetch --manifest-path src-tauri/Cargo.toml --locked --verbose
+          - 'sed -i ''s|"identifier": "com.mobidevices.desktop"|"identifier": "com.mobidevices.mobidevices"|'' src-tauri/tauri.conf.json'
           - cargo --offline build --manifest-path src-tauri/Cargo.toml --release --locked
-          - sh linux/install-assets.sh src-tauri/target/release/mobidevices-app /app/bin mobidevices linux/mobidevices.desktop.in /app/share com.mobidevices.desktop.desktop mobidevices com.mobidevices.desktop src-tauri/icons com.mobidevices.desktop linux/com.mobidevices.desktop.metainfo.xml com.mobidevices.desktop.metainfo.xml
-          - install -Dm644 LICENSE /app/share/licenses/com.mobidevices.desktop/LICENSE
+          - sh linux/install-assets.sh src-tauri/target/release/mobidevices-app /app/bin mobidevices linux/mobidevices.desktop.in /app/share com.mobidevices.mobidevices.desktop mobidevices com.mobidevices.mobidevices src-tauri/icons com.mobidevices.mobidevices linux/com.mobidevices.mobidevices.metainfo.xml com.mobidevices.mobidevices.metainfo.xml
+          - install -Dm644 LICENSE /app/share/licenses/com.mobidevices.mobidevices/LICENSE
       sources:
           - type: file
             path: ../LICENSE
@@ -63,6 +64,6 @@ modules:
             path: ../linux/mobidevices.desktop.in
             dest: linux
           - type: file
-            path: ../linux/com.mobidevices.desktop.metainfo.xml
+            path: ../linux/com.mobidevices.mobidevices.metainfo.xml
             dest: linux
           - cargo-sources.json

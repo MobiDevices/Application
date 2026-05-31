@@ -8,7 +8,7 @@ fi
 
 script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 app_root=$(CDPATH= cd -- "$script_dir/.." && pwd)
-template_path="$script_dir/com.mobidevices.desktop.flathub.yml.in"
+template_path="$script_dir/com.mobidevices.mobidevices.flathub.yml.in"
 cargo_sources_path="$script_dir/cargo-sources.json"
 
 if [ ! -f "$template_path" ]; then
@@ -45,6 +45,6 @@ cp "$cargo_sources_path" "$out_dir/cargo-sources.json"
 sed \
     -e "s|@UPSTREAM_TAG@|$tag|g" \
     -e "s|@UPSTREAM_COMMIT@|$commit|g" \
-    "$template_path" > "$out_dir/com.mobidevices.desktop.yml"
+    "$template_path" > "$out_dir/com.mobidevices.mobidevices.yml"
 
 printf '%s\n' "$out_dir"

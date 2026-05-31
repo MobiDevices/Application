@@ -119,8 +119,8 @@ jobs:
 
             - name: Upload assets to GitHub release
               env:
-                                    GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-                                    GH_REPO: ${{ github.repository }}
+                  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+                  GH_REPO: ${{ github.repository }}
               run: |
                   set -euxo pipefail
                   mapfile -d '' release_files < <(find release-artifacts -type f \( \
@@ -134,6 +134,112 @@ jobs:
 
                   [ "${#release_files[@]}" -gt 0 ]
                   gh release upload "$GITHUB_REF_NAME" "${release_files[@]}" --clobber
+
+    publish_flathub_submission:
+        if: startsWith(github.ref, 'refs/tags/v')
+        needs:
+            - checksums
+        runs-on: ubuntu-22.04
+
+        env:
+            FLATHUB_GITHUB_TOKEN: ${{ secrets.FLATHUB_GITHUB_TOKEN }}
+            FLATHUB_FORK_REPO: ${{ vars.FLATHUB_FORK_REPO }}
+            FLATHUB_UPSTREAM_REPO: ${{ vars.FLATHUB_UPSTREAM_REPO }}
+            FLATHUB_UPSTREAM_BRANCH: ${{ vars.FLATHUB_UPSTREAM_BRANCH }}
+            RELEASE_TAG: ${{ github.ref_name }}
+
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v6
+              with:
+                  fetch-depth: 0
+
+            - name: Open or update Flathub submission PR
+              env:
+                  GH_TOKEN: ${{ secrets.FLATHUB_GITHUB_TOKEN }}
+              run: |
+                  set -euo pipefail
+
+                  if [ -z "${FLATHUB_GITHUB_TOKEN:-}" ]; then
+                      echo "FLATHUB_GITHUB_TOKEN is not set, skipping Flathub submission PR"
+                      exit 0
+                  fi
+
+                  app_id=com.mobidevices.mobidevices
+                  upstream_repo=${FLATHUB_UPSTREAM_REPO:-flathub/flathub}
+                  upstream_branch=${FLATHUB_UPSTREAM_BRANCH:-new-pr}
+                  fork_repo=${FLATHUB_FORK_REPO:-${GITHUB_REPOSITORY_OWNER}/flathub}
+                  submission_branch="flathub-${app_id}"
+                  submission_dir="$RUNNER_TEMP/flathub-submission"
+                  flathub_dir="$RUNNER_TEMP/flathub"
+                  pr_body="$RUNNER_TEMP/flathub-pr-body.md"
+
+                  bash flatpak/export-flathub-submission.sh "$RELEASE_TAG" "$submission_dir"
+
+                  if ! gh repo view "$fork_repo" >/dev/null 2>&1; then
+                      echo "Flathub fork repository is not accessible: $fork_repo" >&2
+                      echo "Create a fork of $upstream_repo and set FLATHUB_FORK_REPO if it is not $fork_repo." >&2
+                      exit 1
+                  fi
+
+                  gh repo clone "$fork_repo" "$flathub_dir"
+                  cd "$flathub_dir"
+
+                  git config user.name "github-actions[bot]"
+                  git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+                  git fetch "https://github.com/${upstream_repo}.git" "$upstream_branch"
+                  git checkout -B "$submission_branch" FETCH_HEAD
+
+                  rm -f com.mobidevices.desktop.yml
+                  cp "$submission_dir/${app_id}.yml" "${app_id}.yml"
+                  cp "$submission_dir/cargo-sources.json" cargo-sources.json
+
+                  git add "${app_id}.yml" cargo-sources.json
+                  git rm -f com.mobidevices.desktop.yml >/dev/null 2>&1 || true
+
+                  if git diff --cached --quiet; then
+                      echo "No Flathub submission changes to publish"
+                      exit 0
+                  fi
+
+                  git commit -m "Update ${app_id} to ${RELEASE_TAG}"
+                  git push origin "HEAD:${submission_branch}" --force-with-lease
+
+                  {
+                      printf 'Release: %s\n' "$RELEASE_TAG"
+                      printf 'Upstream repository: https://github.com/%s\n\n' "$GITHUB_REPOSITORY"
+                      printf 'This PR was generated from the MobiDevices release workflow.\n'
+                  } > "$pr_body"
+
+                  fork_owner=${fork_repo%%/*}
+                  pr_title="Update ${app_id} to ${RELEASE_TAG}"
+
+                  if [ "$upstream_repo" = flathub/flathub ] && [ "$upstream_branch" = new-pr ]; then
+                      pr_title="Add ${app_id}"
+                  fi
+
+                  pr_number=$(gh pr list \
+                      --repo "$upstream_repo" \
+                      --head "${fork_owner}:${submission_branch}" \
+                      --base "$upstream_branch" \
+                      --state open \
+                      --json number \
+                      --jq '.[0].number // empty')
+
+                  if [ -n "$pr_number" ]; then
+                      gh pr edit "$pr_number" \
+                          --repo "$upstream_repo" \
+                          --title "$pr_title" \
+                          --body-file "$pr_body"
+                  else
+                      gh pr create \
+                          --repo "$upstream_repo" \
+                          --base "$upstream_branch" \
+                          --head "${fork_owner}:${submission_branch}" \
+                          --title "$pr_title" \
+                          --body-file "$pr_body"
+                  fi
 
     publish_snap_store:
         if: startsWith(github.ref, 'refs/tags/v')
