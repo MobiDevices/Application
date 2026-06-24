@@ -8,4 +8,17 @@ if grep -qw hypervisor /proc/cpuinfo 2>/dev/null; then
     export GALLIUM_DRIVER=llvmpipe
 fi
 
+if [ -n "${SNAP:-}" ] && [ -z "${WEBKIT_EXEC_PATH:-}" ]; then
+    webkit_web_process=$(find "$SNAP/usr/lib" -type f -name WebKitWebProcess -print -quit 2>/dev/null || true)
+
+    if [ -n "$webkit_web_process" ]; then
+        webkit_exec_path=${webkit_web_process%/*}
+        export WEBKIT_EXEC_PATH="$webkit_exec_path"
+
+        if [ -d "$webkit_exec_path/injected-bundle" ] && [ -z "${WEBKIT_INJECTED_BUNDLE_PATH:-}" ]; then
+            export WEBKIT_INJECTED_BUNDLE_PATH="$webkit_exec_path/injected-bundle"
+        fi
+    fi
+fi
+
 exec "$SNAP/bin/mobidevices-app" "$@"
