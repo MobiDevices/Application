@@ -178,8 +178,20 @@ jobs:
             - name: Install Flatpak runtime dependencies (Linux only)
               if: startsWith(matrix.platform, 'ubuntu-')
               run: |
+                  set -euxo pipefail
                   flatpak --user remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
-                  flatpak --user install -y flathub org.gnome.Platform//50 org.gnome.Sdk//50 org.freedesktop.Sdk.Extension.rust-stable//25.08
+
+                  for attempt in 1 2 3; do
+                      if flatpak --user install -y flathub org.gnome.Platform//50 org.gnome.Sdk//50 org.freedesktop.Sdk.Extension.rust-stable//25.08; then
+                          break
+                      fi
+
+                      if [ "$attempt" -eq 3 ]; then
+                          exit 1
+                      fi
+
+                      sleep $((attempt * 30))
+                  done
 
             - name: Build Flatpak package (Linux only)
               if: startsWith(matrix.platform, 'ubuntu-')
