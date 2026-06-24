@@ -1,6 +1,6 @@
 # Maintainer: MobiDevices <md@mobidevices.com>
 pkgname=mobidevices
-pkgver=1.0.2
+pkgver=1.0.3
 pkgrel=1
 pkgdesc="Desktop app for MobiDevices.com"
 arch=('x86_64')

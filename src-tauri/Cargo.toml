@@ -1,6 +1,6 @@
 [package]
 name = "mobidevices-app"
-version = "1.0.2"
+version = "1.0.3"
 description = "Desktop app for MobiDevices.com"
 authors = ["MobiDevices <md@mobidevices.com>"]
 homepage = "https://mobidevices.com"

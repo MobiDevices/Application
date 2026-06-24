@@ -73,6 +73,12 @@
     <url type="bugtracker">https://github.com/MobiDevices/Application/issues</url>
 
     <releases>
+        <release version="1.0.3" date="2026-06-24">
+            <url type="details">https://github.com/MobiDevices/Application/releases/tag/v1.0.3</url>
+            <description>
+                <p>Fixed Snap WebKit process discovery so the embedded site loads correctly in Snap builds.</p>
+            </description>
+        </release>
         <release version="1.0.2" date="2026-05-31">
             <url type="details">https://github.com/MobiDevices/Application/releases/tag/v1.0.2</url>
             <description>

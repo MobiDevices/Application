@@ -1,3 +1,9 @@
+mobidevices (1.0.3-1) unstable; urgency=medium
+
+  * Fix Snap WebKit process discovery so the embedded site loads in Snap builds.
+
+ -- MobiDevices <md@mobidevices.com>  Wed, 24 Jun 2026 22:47:00 +0300
+
 mobidevices (1.0.2-1) unstable; urgency=medium
 
   * Add Flathub packaging support and submission automation.
